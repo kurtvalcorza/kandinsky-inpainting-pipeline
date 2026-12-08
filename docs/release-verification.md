@@ -110,7 +110,7 @@ Before changing the registry status from `Candidate` to `Release-grade`:
    `LEARNING_RATE = 1e-4`, `BATCH_SIZE = 1`, `RUN_ACTIVITY = True`, `ACTIVITY_MASK = 'large'`;
 4. verify that the Section 2 carrier reports the revision recorded in `metadata.dimer.generated_from`, that the
    isolated environment reports CPython 3.12.12 and the locked versions (`torch 2.14.0`, `diffusers 0.40.0`,
-   `transformers 5.17.0`, `peft 0.21.0`) with `'cuda': True`, and that the kernel's own packages were not changed;
+   `transformers 5.20.2`, `peft 0.21.0`) with `'cuda': True`, and that the kernel's own packages were not changed;
 5. verify every default-path stage completes, both guaranteed checks in the `evaluate` stage and the parity check in
    the `reload` stage pass, and no training loss is `nan`;
 6. verify the exports exist in the run directory's `outputs/` (`kandinsky_inpainting_sample_captions.csv`,
