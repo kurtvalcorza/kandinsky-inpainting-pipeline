@@ -118,7 +118,7 @@ Masks and captions are instruments too. The sample has no hand-drawn masks, so e
 
 ###### Environment
 
-**Operating environment.** Python 3.12 with the pinned packages `torch==2.14.0`, `diffusers==0.40.0`, `transformers==5.17.0`, `peft==0.21.0`, `accelerate==1.15.0`, `safetensors==0.8.0`, `huggingface-hub==1.32.0`, `numpy==2.5.3` and `pillow==11.3.0`. On CUDA the UNet, MoVQ and prior run in float16. The LoRA tensors stay in float32, and training uses float16 autocast with `torch.amp.GradScaler`.
+**Operating environment.** Python 3.12 with the pinned packages `torch==2.14.0`, `diffusers==0.40.0`, `transformers==5.20.2`, `peft==0.21.0`, `accelerate==1.15.0`, `safetensors==0.8.0`, `huggingface-hub==1.32.0`, `numpy==2.5.3` and `pillow==13.0.0`. On CUDA the UNet, MoVQ and prior run in float16. The LoRA tensors stay in float32, and training uses float16 autocast with `torch.amp.GradScaler`.
 
 The tutorial notebook does not install these packages into its kernel: it builds a separate CPython 3.12.12 environment with a pinned `uv` from `tutorials/requirements-colab.lock.txt`, which locks those pins and all their dependencies to exact versions and SHA-256 digests for Linux x86_64 (the Linux `torch` 2.14.0 wheel is the CUDA 13.0 build), and runs each stage in its own process there. The tutorial targets a Linux x86_64 runtime with a CUDA GPU of at least 15 GB of memory, such as a 16 GB T4, and about 30 GB of free disk: the 16.47 GB of pinned weights and about 12 GB for the isolated environment. The notebook ran on a Colab T4 and a Kaggle T4 on 2026-09-29 and 2026-09-30 (see *Verification records*). On CPU the code runs in float32 but is impractically slow for the tutorial.
 
